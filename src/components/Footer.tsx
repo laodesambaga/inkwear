@@ -47,7 +47,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2"><Mail size={16} /> halo@inkwear.id</li>
             <li className="flex items-center gap-2"><MapPin size={16} /> Tangerang Selatan, Banten</li>
-            <li className="flex items-center gap-2 text-steel">
+            <li className="flex items-center gap-2">
               <InstagramIcon size={16} />
               <span>Instagram: <a href="https://instagram.com/inkwear_id" target="_blank" rel="noreferrer" className="hover:text-volt">@inkwear_id</a></span>
             </li>
