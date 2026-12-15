@@ -41,12 +41,12 @@ export default function Home() {
     <main>
       {/* ===== HERO ===== */}
       <section className="bg-ink text-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 md:grid-cols-2">
           <div>
             <p className="mb-4 inline-block border border-volt px-3 py-1 text-xs font-bold uppercase tracking-widest text-volt">
               Custom Apparel Studio
             </p>
-            <h1 className="font-display text-5xl font-bold leading-[1.05] md:text-7xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.05] sm:text-5xl md:text-7xl">
               YOUR DESIGN,<br />
               OUR <span className="bg-volt px-2 text-ink">PRINT.</span>
             </h1>
@@ -67,7 +67,7 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center">
-            <div className="flex h-80 w-80 rotate-3 items-center justify-center border-2 border-volt bg-white/5 transition duration-500 hover:rotate-0 md:h-96 md:w-96">
+            <div className="flex h-64 w-64 rotate-3 items-center justify-center border-2 border-volt bg-white/5 transition duration-500 hover:rotate-0 sm:h-80 sm:w-80 md:h-96 md:w-96">
               <Shirt size={200} strokeWidth={1} className="text-volt" />
             </div>
           </div>

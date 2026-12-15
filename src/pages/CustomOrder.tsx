@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext'
 import { formatRupiah } from '../utils/format'
 import { PRINT_METHODS, POSITIONS, qtyDiscount, calcCustomUnit } from '../utils/pricing'
 import { makeThumbnail } from '../utils/image'
-import type { PrintMethod, PrintPosition } from '../types'
+import type { PrintMethod } from '../types'
 import ShirtMockup from '../components/ShirtMockup'
 
 const MAX_MB = 5
@@ -36,12 +36,11 @@ export default function CustomOrder() {
   const [size, setSize] = useState('M')
   const [qty, setQty] = useState(1)
   const [method, setMethod] = useState<PrintMethod>('plastisol')
-  const [position, setPosition] = useState<PrintPosition>('front')
+  const position = 'front'
   const [note, setNote] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [uploadError, setUploadError] = useState('')
-  const [view, setView] = useState<'front' | 'back'>('front')
   const [submitted, setSubmitted] = useState(false)       // error baru ditampilkan setelah tombol ditekan
 
   // Bebaskan memori preview lama setiap preview berganti / halaman ditutup
@@ -50,7 +49,6 @@ export default function CustomOrder() {
   // ----- nilai turunan (dihitung ulang tiap render) -----
   const product = products.find((p) => p.id === productId)!
   const color = product.colors.find((c) => c.name === colorName) ?? product.colors[0]
-  const shownView = position === 'both' ? view : position   // sisi yang sedang dipreview
   const validQty = Number.isInteger(qty) && qty >= 1 && qty <= 999
   const safeQty = validQty ? qty : 1
   const unit = calcCustomUnit(product.price, method, position, safeQty)
@@ -98,7 +96,7 @@ export default function CustomOrder() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="font-display text-4xl font-bold">Custom Order</h1>
-      <p className="mt-1 text-steel">Upload desainmu, pilih metode sablon, harga langsung terhitung.</p>
+      <p className="mt-1 text-steel">Upload desainmu, pilih metode sablon, harga langsung terhitung. Desain dicetak di bagian depan.</p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         {/* ================= FORM ================= */}
@@ -161,17 +159,6 @@ export default function CustomOrder() {
             </div>
           </Field>
 
-          <Field label="Posisi desain">
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(POSITIONS) as PrintPosition[]).map((k) => (
-                <button key={k} onClick={() => setPosition(k)}
-                  className={`border px-4 py-2 text-sm font-bold ${position === k ? 'border-ink bg-ink text-paper' : 'border-smoke bg-white hover:border-ink'}`}>
-                  {POSITIONS[k].label}
-                </button>
-              ))}
-            </div>
-          </Field>
-
           <Field label="Upload desain (PNG, JPG, PDF, maks 5 MB)" error={show(errors.file)}>
             {file ? (
               <div className="flex items-center justify-between border border-ink bg-white p-3">
@@ -198,32 +185,19 @@ export default function CustomOrder() {
         {/* ================= PREVIEW + RINGKASAN ================= */}
         <aside className="h-fit space-y-4 lg:sticky lg:top-24">
           <div className="bg-smoke p-8">
-            {/* relative hanya membungkus SVG, jadi posisi desain akurat terhadap kaos */}
+            {/* relative membungkus kaos dan preview desain bagian depan */}
             <div className="relative">
-              <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={shownView} oversized={product.fit === 'oversized'}
+              <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view="front" oversized={product.fit === 'oversized'}
                 hideText={!!previewUrl} className="w-full" />
               {previewUrl && (
                 <img src={previewUrl} alt="Preview desain"
-                  className={`pointer-events-none absolute object-contain ${
-                    shownView === 'back' ? 'left-[30%] top-[22%] h-[40%] w-[40%]' : 'left-[36%] top-[24%] h-[28%] w-[28%]'
-                  }`} />
+                  className="pointer-events-none absolute left-[36%] top-[24%] h-[28%] w-[28%] object-contain" />
               )}
             </div>
             {file && !previewUrl && (
               <p className="mt-3 text-center text-xs text-steel">File PDF tidak bisa dipratinjau di kaos. Tim kami cek manual.</p>
             )}
           </div>
-
-          {position === 'both' && (
-            <div className="grid grid-cols-2 gap-2">
-              {(['front', 'back'] as const).map((v) => (
-                <button key={v} onClick={() => setView(v)}
-                  className={`border py-2 text-sm font-bold ${view === v ? 'border-ink bg-ink text-paper' : 'border-smoke bg-white'}`}>
-                  {v === 'front' ? 'Lihat Depan' : 'Lihat Belakang'}
-                </button>
-              ))}
-            </div>
-          )}
 
           <div className="border border-ink bg-white p-6">
             <h2 className="font-display text-xl font-bold">Ringkasan Pesanan</h2>
