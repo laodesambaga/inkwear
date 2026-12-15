@@ -1,0 +1,18 @@
+@import "tailwindcss";            /* memuat seluruh utility class Tailwind */
+
+@theme {                          /* di sini kita mendefinisikan "bahan" brand kita */
+  --color-ink: #0a0a0a;           /* hitam utama -> dipakai sebagai class bg-ink, text-ink */
+  --color-paper: #fafafa;         /* putih tulang untuk background terang */
+  --color-smoke: #e5e5e5;         /* abu-abu muda untuk border */
+  --color-steel: #737373;         /* abu-abu tua untuk teks sekunder */
+  --color-volt: #c6ff3d;          /* warna AKSEN lime neon (ciri khas INKWEAR) */
+
+  --font-display: "Space Grotesk", sans-serif;  /* font heading -> class font-display */
+  --font-body: "Inter", sans-serif;             /* font teks -> class font-body */
+}
+
+body {
+  font-family: var(--font-body);  /* semua teks default pakai Inter */
+  background: var(--color-paper); /* background default halaman */
+  color: var(--color-ink);        /* warna teks default */
+}
