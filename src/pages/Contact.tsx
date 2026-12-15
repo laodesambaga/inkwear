@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { MessageCircle, Camera, Mail, Clock, CheckCircle2 } from 'lucide-react'
+import { MessageCircle, Mail, Clock, CheckCircle2 } from 'lucide-react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import Field, { inputCls } from '../components/Field'
+import InstagramIcon from '../components/InstagramIcon'
 import type { ContactMessage } from '../types'
 
 export default function Contact() {
@@ -49,7 +50,7 @@ export default function Contact() {
           </a>
           <a href="https://instagram.com/inkwear_id" target="_blank" rel="noreferrer"
             className="flex items-center gap-3 border border-smoke bg-white p-4 transition hover:border-ink hover:bg-volt/20">
-            <Camera /> <div><p className="font-bold">Instagram</p><p className="text-sm text-steel">@inkwear_id</p></div>
+            <InstagramIcon /> <div><p className="font-bold">Instagram</p><p className="text-sm text-steel">@inkwear_id</p></div>
           </a>
           <a href="mailto:halo@inkwear.id"
             className="flex items-center gap-3 border border-smoke bg-white p-4 transition hover:border-ink hover:bg-volt/20">
