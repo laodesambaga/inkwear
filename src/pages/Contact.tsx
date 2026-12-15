@@ -47,9 +47,9 @@ export default function Contact() {
             className="flex items-center gap-3 border border-smoke bg-white p-4 transition hover:border-ink hover:bg-volt/20">
             <MessageCircle /> <div><p className="font-bold">WhatsApp</p><p className="text-sm text-steel">0858-8520-8059 (klik untuk chat)</p></div>
           </a>
-          <a href="https://instagram.com/inkwear.id" target="_blank" rel="noreferrer"
+          <a href="https://instagram.com/inkwear_id" target="_blank" rel="noreferrer"
             className="flex items-center gap-3 border border-smoke bg-white p-4 transition hover:border-ink hover:bg-volt/20">
-            <Camera /> <div><p className="font-bold">Instagram</p><p className="text-sm text-steel">@inkwear.id</p></div>
+            <Camera /> <div><p className="font-bold">Instagram</p><p className="text-sm text-steel">@inkwear_id</p></div>
           </a>
           <a href="mailto:halo@inkwear.id"
             className="flex items-center gap-3 border border-smoke bg-white p-4 transition hover:border-ink hover:bg-volt/20">
