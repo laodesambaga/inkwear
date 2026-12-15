@@ -187,7 +187,7 @@ export default function CustomOrder() {
           <div className="bg-smoke p-8">
             {/* relative membungkus kaos dan preview desain bagian depan */}
             <div className="relative">
-              <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view="front" oversized={product.fit === 'oversized'}
+              <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} oversized={product.fit === 'oversized'}
                 hideText={!!previewUrl} className="w-full" />
               {previewUrl && (
                 <img src={previewUrl} alt="Preview desain"

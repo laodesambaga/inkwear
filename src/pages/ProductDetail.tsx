@@ -8,9 +8,6 @@ import { useWishlist } from '../context/WishlistContext'
 import ShirtMockup from '../components/ShirtMockup'
 import ProductCard from '../components/ProductCard'
 
-const views = ['front', 'back', 'detail'] as const
-const viewLabel = { front: 'Depan', back: 'Belakang', detail: 'Detail' }
-
 export default function ProductDetail() {
   const { id } = useParams()
   const product = products.find((p) => p.id === id)
@@ -21,7 +18,6 @@ export default function ProductDetail() {
   const [colorIdx, setColorIdx] = useState(0)
   const [size, setSize] = useState('M')
   const [qty, setQty] = useState(1)
-  const [view, setView] = useState<(typeof views)[number]>('front')
   const [added, setAdded] = useState(false)
 
   if (!product) {
@@ -55,16 +51,7 @@ export default function ProductDetail() {
       <div className="grid gap-10 md:grid-cols-2">
         <div>
           <div className="overflow-hidden bg-smoke p-8">
-            <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={view} oversized={oversized} className="w-full" />
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-3">
-            {views.map((v) => (
-              <button key={v} onClick={() => setView(v)}
-                className={`overflow-hidden border-2 bg-smoke p-2 transition ${view === v ? 'border-ink' : 'border-transparent hover:border-steel'}`}>
-                <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={v} oversized={oversized} className="w-full" />
-                <span className="text-xs font-medium">{viewLabel[v]}</span>
-              </button>
-            ))}
+            <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} oversized={oversized} className="w-full" />
           </div>
         </div>
 
