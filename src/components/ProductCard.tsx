@@ -28,7 +28,7 @@ export default function ProductCard({ product: p }: { product: Product }) {
       </button>
 
       <Link to={`/product/${p.id}`} className="block bg-smoke p-6 transition group-hover:bg-volt/40">
-        <ShirtMockup color={p.colors[0].hex} oversized={p.fit === 'oversized'} className="w-full" />
+        <ShirtMockup productId={p.id} colorName={p.colors[0].name} color={p.colors[0].hex} oversized={p.fit === 'oversized'} className="w-full" />
       </Link>
 
       <div className="flex flex-1 flex-col p-4">

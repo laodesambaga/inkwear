@@ -45,7 +45,7 @@ export default function Cart() {
               <div key={lineKey(item)}
                 className="flex gap-4 border border-smoke bg-white p-4">
                 <Link to={`/product/${product.id}`} className="h-24 w-24 shrink-0 bg-smoke p-2">
-                  <ShirtMockup color={hex} oversized={product.fit === 'oversized'} className="w-full" />
+                  <ShirtMockup productId={product.id} colorName={item.color} color={hex} oversized={product.fit === 'oversized'} className="w-full" />
                 </Link>
 
                 <div className="flex flex-1 flex-col">

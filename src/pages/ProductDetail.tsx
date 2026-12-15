@@ -55,13 +55,13 @@ export default function ProductDetail() {
       <div className="grid gap-10 md:grid-cols-2">
         <div>
           <div className="overflow-hidden bg-smoke p-8">
-            <ShirtMockup color={color.hex} view={view} oversized={oversized} className="w-full" />
+            <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={view} oversized={oversized} className="w-full" />
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3">
             {views.map((v) => (
               <button key={v} onClick={() => setView(v)}
                 className={`overflow-hidden border-2 bg-smoke p-2 transition ${view === v ? 'border-ink' : 'border-transparent hover:border-steel'}`}>
-                <ShirtMockup color={color.hex} view={v} oversized={oversized} className="w-full" />
+                <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={v} oversized={oversized} className="w-full" />
                 <span className="text-xs font-medium">{viewLabel[v]}</span>
               </button>
             ))}

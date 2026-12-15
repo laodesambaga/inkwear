@@ -101,6 +101,8 @@ export default function Home() {
               <Link key={p.id} to={`/product/${p.id}`} className="group">
                 <div className="bg-smoke p-6 transition group-hover:bg-volt">
                   <ShirtMockup
+                    productId={p.id}
+                    colorName={p.colors[0].name}
                     color={p.colors[0].hex}
                     oversized={p.fit === 'oversized'}
                     className="w-full"

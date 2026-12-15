@@ -6,8 +6,8 @@ import { formatRupiah } from '../utils/format'
 import type { PaymentMethod } from '../types'
 
 const howToPay: Record<PaymentMethod, string> = {
-  bank: 'Transfer ke BCA 000-000-0000 a.n. INKWEAR (rekening fiktif). Pesanan diproses setelah pembayaran dikonfirmasi.',
-  ewallet: 'Kirim ke nomor 0812-0000-0000 a.n. INKWEAR (nomor fiktif). Pesanan diproses setelah pembayaran dikonfirmasi.',
+  bank: 'Transfer ke BCA 473-191-4146 a.n. LA ODE RADTYA SAMBAGA. Pesanan diproses setelah pembayaran dikonfirmasi.',
+  ewallet: 'Kirim ke nomor 0858-8520-8059 a.n. INKWEAR. Pesanan diproses setelah pembayaran dikonfirmasi.',
   cod: 'Siapkan uang tunai sebesar total pesanan saat kurir tiba. Pesanan langsung kami proses.',
 }
 

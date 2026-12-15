@@ -200,7 +200,7 @@ export default function CustomOrder() {
           <div className="bg-smoke p-8">
             {/* relative hanya membungkus SVG, jadi posisi desain akurat terhadap kaos */}
             <div className="relative">
-              <ShirtMockup color={color.hex} view={shownView} oversized={product.fit === 'oversized'}
+              <ShirtMockup productId={product.id} colorName={color.name} color={color.hex} view={shownView} oversized={product.fit === 'oversized'}
                 hideText={!!previewUrl} className="w-full" />
               {previewUrl && (
                 <img src={previewUrl} alt="Preview desain"
