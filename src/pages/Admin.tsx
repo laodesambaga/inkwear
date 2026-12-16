@@ -30,7 +30,6 @@ export default function Admin() {
           onKeyDown={(e) => e.key === 'Enter' && login()} className={inputCls} />
       </Field>
       <button onClick={login} className="bg-ink py-3 font-bold text-paper hover:bg-volt hover:text-ink">Masuk</button>
-      <p className="text-xs text-steel">PIN demo: admin123</p>
     </main>
   )
 }
